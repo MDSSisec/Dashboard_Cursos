@@ -12,7 +12,7 @@
   --cds-chart-muted: #a3a19b; --cds-chart-grid: rgba(120,118,112,.18); --cds-chart-axis: rgba(120,118,112,.5); --cds-chart-reference: rgba(120,118,112,.6);
   --cds-text-secondary: #67655f; --cds-surface-popover: #ffffff; --cds-border: #dcdad3; --cds-shadow-popover: 0 6px 20px rgba(20,18,14,.14);
   --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-anthropic-serif: Georgia, "Times New Roman", serif;
+  --font-anthropic-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --cds-font-size-caption: 12px; --cds-font-size-body: 14px; --cds-font-size-heading: 17px; --cds-font-size-title: 30px;
   --cds-font-weight-medium: 600;
   --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 16px; --cds-gap-xl: 28px;
@@ -113,7 +113,7 @@ window.dash = (function () {
 .cg-eyebrow { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin:0 0 var(--cds-gap-xs); }
 .cg-topo { display:flex; align-items:flex-start; justify-content:space-between; gap: var(--cds-gap-md); flex-wrap:wrap; }
 .cg-topo .cg-btn { flex:none; }
-.cg-title { font-family: var(--font-anthropic-serif); font-weight:400; font-size: var(--cds-font-size-title); margin:0; text-wrap:balance; }
+.cg-title { font-family: var(--font-anthropic-sans); font-weight:600; font-size: var(--cds-font-size-title); margin:0; text-wrap:balance; }
 .cg-lede { margin: var(--cds-gap-sm) 0 0; max-width: 74ch; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height:1.55; }
 .cg-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
 .cg-filters { display:flex; flex-direction:column; gap: var(--cds-gap-md); padding: var(--cds-pad-md) var(--cds-pad-lg); background: var(--color-panel); border:1px solid var(--color-border-line); border-radius: var(--cds-radius); }
@@ -142,7 +142,7 @@ window.dash = (function () {
 .cg-tiles { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px),1fr)); gap: var(--cds-gap-md); }
 .cg-tile { background: var(--color-panel); border:1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display:flex; flex-direction:column; gap: var(--cds-gap-xs); min-width:0; }
 .cg-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); display:flex; align-items:center; gap:6px; }
-.cg-big { font-family: var(--font-anthropic-serif); font-weight:400; font-size: 2.5rem; line-height:1.1; font-variant-numeric: tabular-nums; min-height: 1.1em; }
+.cg-big { font-family: var(--font-anthropic-sans); font-weight:600; letter-spacing:-0.01em; font-size: 2.5rem; line-height:1.1; font-variant-numeric: tabular-nums; min-height: 1.1em; }
 .cg-big.cg-good { color: var(--color-ok); }
 .cg-big.cg-bad { color: var(--color-bad); }
 .cg-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; line-height:1.45; }
@@ -175,7 +175,7 @@ window.dash = (function () {
 .cg-foot ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; display:flex; flex-direction:column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height:1.5; max-width: 80ch; }
 #dash-root [data-dash-source-state=refreshing] { opacity:.5; }
 .cg-hrow { display:flex; align-items:center; gap: var(--cds-gap-sm); }
-.cg-info { flex:none; width:18px; height:18px; padding:0; border-radius:50%; border:1px solid var(--color-border-line); background-color: var(--color-bg); color: var(--color-fg-muted); font-family: var(--font-anthropic-serif); font-style: italic; font-weight: 600; font-size: 11px; line-height: 1; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.cg-info { flex:none; width:18px; height:18px; padding:0; border-radius:50%; border:1px solid var(--color-border-line); background-color: var(--color-bg); color: var(--color-fg-muted); font-family: var(--font-anthropic-sans); font-style: normal; font-weight: 700; font-size: 11px; line-height: 1; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
 .cg-info:hover { color: var(--color-fg); border-color: var(--color-fg-muted); }
 .cg-info:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
 .cg-info[aria-expanded="true"] { background-color: var(--color-fg); border-color: var(--color-fg); color: var(--color-bg); }
@@ -354,7 +354,7 @@ window.dash = (function () {
         <div class="cg-chart" id="grafico-prog-sit" data-draw="progsit" data-source="alunos"></div>
       </div>
     </div>
-    <p class="cg-note">Entrou: estava fora e passou a estar dentro, sem voltar a sair. Saiu: o contrário. Oscilou: mudou mais de uma vez. Mostra 4 por vez; role a lista para ver os demais.</p>
+    <p class="cg-note">“Entrou no programa”: estava fora e passou a estar dentro, sem voltar a sair. “Saiu do programa”: o contrário. “Entrou e saiu mais de uma vez”: mudou de situação mais de uma vez. Mostra 4 por vez; role a lista para ver os demais.</p>
   </section>
 
   <details class="cg-foot" id="metodologia">
@@ -363,8 +363,8 @@ window.dash = (function () {
       <li>Fonte: planilha CAGED_janela_consolidado_final_DESCRITO_CNAE_CADUNICO_PBF.xlsx (abas RESUMO e OCORRENCIAS). Nomes, CPFs, endereços e CNPJs não foram publicados: cada aluno e cada movimentação recebeu um código aleatório.</li>
       <li>Filtros: dá para marcar várias instituições, cursos e situações ao mesmo tempo. Sem nada marcado, o filtro considera todos.</li>
       <li>CadÚnico e Bolsa Família ano a ano: cada aluno foi consultado na última competência disponível até dezembro de cada ano, dentro do período do seu próprio curso. O Bolsa Família vem da folha de pagamento do mês seguinte à competência. Ano fora do período do curso fica em branco e não entra na contagem.</li>
-      <li>Situação no período: sempre dentro, sempre fora, entrou, saiu ou oscilou (mais de uma mudança). É calculada sobre os anos em que o aluno foi consultado, não sobre 2021-2025 inteiro.</li>
-      <li>Entradas e saídas por ano: mudança de situação entre dois anos consultados seguidos. Não para Sim conta entrada no ano de chegada; Sim para Não conta saída. Quem entrou e saiu mais de uma vez conta cada vez, e por isso o total de entradas pode passar o número de alunos que a situação classifica como “entrou”. O primeiro ano de cada aluno não gera entrada nem saída, porque não há ano anterior para comparar.</li>
+      <li>Situação no período do curso: ficou no programa o tempo todo, nunca esteve no programa, entrou, saiu, ou entrou e saiu mais de uma vez. Nos filtros, os nomes seguem cada programa: no CadÚnico, “cadastrado o tempo todo”, “passou a ser cadastrado”, “deixou de ser cadastrado” e “nunca esteve cadastrado”; no Bolsa Família, “recebeu o tempo todo”, “passou a receber”, “deixou de receber” e “nunca recebeu”. É calculada sobre os anos em que o aluno foi consultado, não sobre 2021-2025 inteiro.</li>
+      <li>Entradas e saídas por ano: mudança de situação entre dois anos consultados seguidos. Não para Sim conta entrada no ano de chegada; Sim para Não conta saída. Quem entrou e saiu mais de uma vez conta cada vez, e por isso o total de entradas pode passar o número de alunos que a situação classifica como “passou a ser cadastrado” ou “passou a receber”. O primeiro ano de cada aluno não gera entrada nem saída, porque não há ano anterior para comparar.</li>
       <li>CNAE: cada movimentação traz a subclasse CNAE 2.0 em código, além da descrição que aparece nos gráficos de setor e de ramo de atividade.</li>
       <li>Modo claro e escuro: o painel segue o tema do seu sistema até você escolher no botão do topo. A escolha fica guardada neste navegador e vale nas próximas visitas.</li>
       <li>Mapa do Brasil: contorno dos estados da malha territorial do IBGE (serviço de malhas, recorte por UF, qualidade mínima), embutido no arquivo. A cor segue o que estiver escolhido em “Colorir por” e mede o estado do estabelecimento, não o do aluno.</li>
@@ -387,6 +387,13 @@ window.dash = (function () {
   const CADS = ['Sim', 'Não', 'Sem informação'];
   // Situacao na janela do curso, na ordem em que faz sentido ler - nao por tamanho.
   const SITS = ['Sempre dentro', 'Entrou', 'Saiu', 'Oscilou', 'Sempre fora', 'Sem informação'];
+  // Names shown on screen; the data keeps its own short codes.
+  const SIT_LBL = {
+    cadsit: { 'Sempre dentro': 'Cadastrado o tempo todo', 'Entrou': 'Passou a ser cadastrado', 'Saiu': 'Deixou de ser cadastrado', 'Oscilou': 'Entrou e saiu mais de uma vez', 'Sempre fora': 'Nunca esteve cadastrado', 'Sem informação': 'Sem informação' },
+    pbfsit: { 'Sempre dentro': 'Recebeu o tempo todo', 'Entrou': 'Passou a receber', 'Saiu': 'Deixou de receber', 'Oscilou': 'Entrou e saiu mais de uma vez', 'Sempre fora': 'Nunca recebeu', 'Sem informação': 'Sem informação' },
+    geral: { 'Sempre dentro': 'Ficou no programa o tempo todo', 'Entrou': 'Entrou no programa', 'Saiu': 'Saiu do programa', 'Oscilou': 'Entrou e saiu mais de uma vez', 'Sempre fora': 'Nunca esteve no programa', 'Sem informação': 'Sem informação' },
+  };
+  const lbl = (k, v) => (SIT_LBL[k] && SIT_LBL[k][v]) || v;
   const ALL = { instituicoes: 'Todas as instituições', cursos: 'Todos os cursos', cadunico: 'Todos', cadsit: 'Todas', pbfsit: 'Todas' };
   const PLURAL = { instituicoes: ' instituições', cursos: ' cursos', cadunico: ' situações', cadsit: ' situações', pbfsit: ' situações' };
   const mesTxt = (c) => `${MES[+c.slice(5) - 1]}/${c.slice(0, 4)}`;
@@ -682,7 +689,7 @@ window.dash = (function () {
       const made = { det, sum, list, search, opts: [] };
       made.render = () => {
         const sel = new Set(lp(k)), q = search.value.trim().toLowerCase();
-        const shown = made.opts.filter((o) => !q || o.toLowerCase().includes(q));
+        const shown = made.opts.filter((o) => !q || lbl(k, o).toLowerCase().includes(q));
         list.replaceChildren(...shown.map((o) => {
           const lab = document.createElement('label'); lab.className = 'cg-ms-opt';
           const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = sel.has(o);
@@ -694,7 +701,7 @@ window.dash = (function () {
               dash.setParams({ instituicoes: next, cursos: lp('cursos').filter((c) => ok.has(c)) });
             } else toggle(k, o);
           });
-          const sp = document.createElement('span'); sp.textContent = o;
+          const sp = document.createElement('span'); sp.textContent = lbl(k, o);
           lab.append(cb, sp); return lab;
         }));
         if (!shown.length) { const e = document.createElement('div'); e.className = 'cg-ms-empty'; e.textContent = 'Nenhuma opção encontrada.'; list.append(e); }
@@ -719,8 +726,8 @@ window.dash = (function () {
         made.opts = [...new Set(A.data.filter((r) => !I.length || I.includes(r.instituicao)).map((r) => r.curso))].sort(byPt);
       }
       const sel = lp(k);
-      made.sum.textContent = !sel.length ? ALL[k] : sel.length === 1 ? sel[0] : sel.length + PLURAL[k];
-      made.sum.title = sel.join(', ');
+      made.sum.textContent = !sel.length ? ALL[k] : sel.length === 1 ? lbl(k, sel[0]) : sel.length + PLURAL[k];
+      made.sum.title = sel.map((v) => lbl(k, v)).join(', ');
       made.render();
     },
     unmount(el, made) {
@@ -768,8 +775,8 @@ window.dash = (function () {
     const part = (arr, all, pl) => !arr.length ? all : arr.length === 1 ? arr[0] : arr.length + pl;
     const parts = [part(I, 'todas as instituições', ' instituições'), part(C, 'todos os cursos', ' cursos')];
     if (D.length) parts.push('CadÚnico: ' + D.join(', '));
-    if (S.length) parts.push('CadÚnico no período: ' + S.join(', '));
-    if (P.length) parts.push('Bolsa Família: ' + P.join(', '));
+    if (S.length) parts.push('CadÚnico: ' + S.map((v) => lbl('cadsit', v).toLowerCase()).join(', '));
+    if (P.length) parts.push('Bolsa Família: ' + P.map((v) => lbl('pbfsit', v).toLowerCase()).join(', '));
     if (pr.de && pr.ate) parts.push(pr.de === pr.ate ? mesTxt(pr.de) : `${mesTxt(pr.de)} a ${mesTxt(pr.ate)}`);
     el.textContent = parts.join(' · ');
   });
@@ -1050,7 +1057,7 @@ window.dash = (function () {
     const s = stats();
     if (s.status !== 'ok') return (s.status === 'error' || s.status === 'missing') ? msg(el, 'Não foi possível carregar este gráfico.') : el.replaceChildren();
     const tam = (m, v) => { const g = m.get(v); return g ? g.size : 0; };
-    const rows = SITS.map((v) => ({ label: v, values: [tam(s.main.porSit.cad, v), tam(s.main.porSit.pbf, v)] }))
+    const rows = SITS.map((v) => ({ label: lbl('geral', v), values: [tam(s.main.porSit.cad, v), tam(s.main.porSit.pbf, v)] }))
       .filter((r) => r.values[0] || r.values[1]);
     if (!rows.length) return msg(el, 'Nenhum aluno com histórico neste recorte.');
     hbars(el, rows, { aria: 'Alunos por situação no período do curso, no CadÚnico e no Bolsa Família', series: PROG() });
